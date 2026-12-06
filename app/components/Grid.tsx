@@ -67,7 +67,7 @@ export default function Grid() {
             "
           >
             <div className="font-bold text-sm sm:text-base">2026</div>
-            <ProjectVisitButton href="https://rolling-blackouts-app-git-demo-keitumtse14s-projects.vercel.app/" />{" "}
+            <ProjectVisitButton href="https://rolling-blackouts-app.vercel.app/" />{" "}
           </div>
         </div>
 
