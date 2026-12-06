@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import ProjectPreview from "./ProjectPreview";
+import ProjectCardPreview from "./ProjectCardPreview";
 import ProjectVisitButton from "./ProjectViewButton";
 
 export default function Grid() {
@@ -71,53 +71,16 @@ export default function Grid() {
           </div>
         </div>
 
-        {/* Project image */}
-        <div className="w-full min-w-0">
-          <button
-            type="button"
-            onClick={() => setIsPreviewOpen(true)}
-            aria-label="Enter GRID project"
-            className="
-              relative block w-full aspect-video
-              overflow-hidden rounded-sm
-              cursor-pointer group
-            "
-          >
-            <Image
-              src="/grid-app-project.jpg"
-              alt="GRID blackouts information platform preview"
-              fill
-              sizes="(max-width: 1023px) 100vw, 50vw"
-              className="
-                object-cover transition-transform
-                duration-700 group-hover:scale-105
-              "
-            />
+        {/* Live project preview with the existing image as a fallback */}
+        <ProjectCardPreview
+          project="grid"
+          url="https://rolling-blackouts-app.vercel.app/"
+          title="GRID"
+          image="/grid-app-project.jpg"
+          alt="GRID blackouts information platform preview"
+          onClick={() => setIsPreviewOpen(true)}
+        />
 
-            {/* Hover overlay */}
-            <div
-              className="
-                absolute inset-0 bg-black/0
-                group-hover:bg-black/40
-                transition-all duration-500
-                flex items-center justify-center
-              "
-            >
-              <span
-                className="
-                  text-white text-xs tracking-[0.25em]
-                  border border-white/70 px-6 py-3
-                  opacity-0 translate-y-3
-                  group-hover:opacity-100
-                  group-hover:translate-y-0
-                  transition-all duration-500
-                "
-              >
-                ENTER GRID ↗
-              </span>
-            </div>
-          </button>
-        </div>
       </section>
 
       {/* GRID portal */}

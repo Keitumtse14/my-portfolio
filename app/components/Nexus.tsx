@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import ProjectPreview from "./ProjectPreview";
+import ProjectCardPreview from "./ProjectCardPreview";
 import ProjectViewButton from "./ProjectViewButton";
 
 export default function Nexus() {
@@ -108,72 +108,16 @@ export default function Nexus() {
           </div>
         </div>
 
-        {/* Project image */}
-        <div className="w-full min-w-0">
-          <button
-            type="button"
-            onClick={() => setIsPreviewOpen(true)}
-            aria-label="Enter NEXUS project"
-            className="
-              relative
-              block
-              w-full
-              aspect-video
-              overflow-hidden
-              rounded-sm
-              cursor-pointer
-              group
-            "
-          >
-            <Image
-              className="
-                object-cover
-                transition-transform
-                duration-700
-                group-hover:scale-105
-              "
-              src="/nexus-chat-project.jpg"
-              alt="NEXUS team collaboration platform preview"
-              fill
-              sizes="(max-width: 1023px) 100vw, 50vw"
-            />
+        {/* Live project preview with the existing image as a fallback */}
+        <ProjectCardPreview
+          project="nexus"
+          url="https://nexus-chat-brown-iota.vercel.app/"
+          title="NEXUS"
+          image="/nexus-chat-project.jpg"
+          alt="NEXUS team collaboration platform preview"
+          onClick={() => setIsPreviewOpen(true)}
+        />
 
-            {/* Hover overlay */}
-            <div
-              className="
-                absolute
-                inset-0
-                bg-black/0
-                group-hover:bg-black/40
-                transition-all
-                duration-500
-                flex
-                items-center
-                justify-center
-              "
-            >
-              <span
-                className="
-                  text-white
-                  text-xs
-                  tracking-[0.25em]
-                  border
-                  border-white/70
-                  px-6
-                  py-3
-                  opacity-0
-                  translate-y-3
-                  group-hover:opacity-100
-                  group-hover:translate-y-0
-                  transition-all
-                  duration-500
-                "
-              >
-                ENTER NEXUS ↗
-              </span>
-            </div>
-          </button>
-        </div>
       </section>
 
       {/* NEXUS portal preview */}

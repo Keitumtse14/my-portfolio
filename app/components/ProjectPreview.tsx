@@ -89,7 +89,7 @@ export default function ProjectPreview({
               relative
               z-10
               w-full
-              `max-w-375
+              max-w-[1500px]
               h-[94dvh]
               sm:h-[90dvh]
               bg-neutral-950

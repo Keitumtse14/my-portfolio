@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import ProjectPreview from "./ProjectPreview";
+import ProjectCardPreview from "./ProjectCardPreview";
 import ProjectViewButton from "./ProjectViewButton";
 
 export default function Stack() {
@@ -108,72 +108,16 @@ export default function Stack() {
           </div>
         </div>
 
-        {/* Interactive project image */}
-        <div className="w-full min-w-0">
-          <button
-            type="button"
-            onClick={() => setIsPreviewOpen(true)}
-            aria-label="Enter STACK project"
-            className="
-              relative
-              block
-              w-full
-              aspect-video
-              overflow-hidden
-              rounded-sm
-              cursor-pointer
-              group
-            "
-          >
-            <Image
-              className="
-                object-cover
-                transition-transform
-                duration-700
-                group-hover:scale-105
-              "
-              src="/stack-app-project.jpg"
-              alt="STACK interactive data structures platform preview"
-              fill
-              sizes="(max-width: 1023px) 100vw, 50vw"
-            />
+        {/* Live project preview with the existing image as a fallback */}
+        <ProjectCardPreview
+          project="stack"
+          url="https://dsa-app-tau.vercel.app/"
+          title="STACK"
+          image="/stack-app-project.jpg"
+          alt="STACK interactive data structures platform preview"
+          onClick={() => setIsPreviewOpen(true)}
+        />
 
-            {/* Hover overlay */}
-            <div
-              className="
-                absolute
-                inset-0
-                bg-black/0
-                group-hover:bg-black/40
-                transition-all
-                duration-500
-                flex
-                items-center
-                justify-center
-              "
-            >
-              <span
-                className="
-                  text-white
-                  text-xs
-                  tracking-[0.25em]
-                  border
-                  border-white/70
-                  px-6
-                  py-3
-                  opacity-0
-                  translate-y-3
-                  group-hover:opacity-100
-                  group-hover:translate-y-0
-                  transition-all
-                  duration-500
-                "
-              >
-                ENTER STACK ↗
-              </span>
-            </div>
-          </button>
-        </div>
       </section>
 
       {/* STACK portal preview */}
