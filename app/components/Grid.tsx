@@ -124,7 +124,7 @@ export default function Grid() {
       <ProjectPreview
         isOpen={isPreviewOpen}
         onClose={() => setIsPreviewOpen(false)}
-        url="YOUR_GRID_DEPLOYMENT_URL"
+        url="https://rolling-blackouts-app.vercel.app/"
         title="GRID"
       />
     </>
